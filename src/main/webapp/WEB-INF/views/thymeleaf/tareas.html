@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tareas</title>
+    <link rel="stylesheet" th:href="@{/css/productos.css}"/>
+</head>
+<body>
+<div class="container">
+    <h1>Lista de Tareas</h1>
+
+    <!-- Formulario para agregar tarea -->
+    <!-- POST a /tareas con un campo de texto "nombre" -->
+    <form th:action="@{/tareas}" method="post">
+        <input type="text" name="nombre"/>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <!-- Tabla de tareas -->
+    <table>
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Estado</th>
+            <th>Accion</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- iterar la lista "tareas" -->
+        <tr th:each="tarea : ${tareas}">
+            <td th:text="${tarea.nombre}"></td>
+            <td th:text="${tarea.completada} ? 'COMPLETADA' : 'PENDIENTE'"></td>
+            <td>
+                <form th:action="@{/tareas/{id}/completada (id=${tarea.id})}" method="post">
+                    <button type="submit" th:disabled="${tarea.completada}">Marcar como completada</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
